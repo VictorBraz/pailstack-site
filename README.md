@@ -1,29 +1,73 @@
-# pailstack-site
+# Pailstack
 
-Public site and release downloads for Pailstack, a desktop explorer for AWS services and local emulators such as LocalStack.
+A desktop app for browsing and managing AWS services, on AWS or on a local emulator such as [LocalStack](https://www.localstack.cloud/). Runs on Linux and macOS. Windows is coming via the Microsoft Store.
 
-The Pailstack source repository is private. This repository holds only the GitHub Pages site and the published release binaries.
+Website: https://victorbraz.github.io/pailstack-site/
 
-- Site: https://victorbraz.github.io/pailstack-site/
-- Downloads: https://github.com/VictorBraz/pailstack-site/releases
+## Download
 
-## Download links
+| Platform | File |
+|---|---|
+| Linux (x86_64) | [Pailstack-linux-x86_64.AppImage](https://drive.usercontent.google.com/download?id=1f1WiiAAIxVYX-fJvPHMHstIQM2gb_0KE&export=download&confirm=t) |
+| macOS, Apple Silicon (M1 and later) | [Pailstack-macOS-arm64.dmg](https://drive.usercontent.google.com/download?id=1hbVFCYXLbimoN20C07ELGR_9DgrMF88G&export=download&confirm=t) |
+| macOS, Intel | [Pailstack-macOS-x64.dmg](https://drive.usercontent.google.com/download?id=1Lqa3Ty1UFkn7yuqglJxx96jmq70DltOA&export=download&confirm=t) |
+| Windows | Coming soon via the Microsoft Store |
 
-These links always resolve to the newest release, so they never need updating:
+These links always point to the newest build.
 
-- [Pailstack-linux-x86_64.AppImage](https://github.com/VictorBraz/pailstack-site/releases/latest/download/Pailstack-linux-x86_64.AppImage)
-- [Pailstack-macOS-arm64.dmg](https://github.com/VictorBraz/pailstack-site/releases/latest/download/Pailstack-macOS-arm64.dmg)
-- [Pailstack-macOS-x64.dmg](https://github.com/VictorBraz/pailstack-site/releases/latest/download/Pailstack-macOS-x64.dmg)
-- [Pailstack-Windows-Setup.exe](https://github.com/VictorBraz/pailstack-site/releases/latest/download/Pailstack-Windows-Setup.exe)
+## Install
 
-## How releases arrive
+**Linux**
 
-Releases are published by the Pailstack CI when a version tag `vX.Y.Z` is pushed to the source repository. CI creates a release `vX.Y.Z` here, targeting `main`, and uploads the four assets above under fixed names without a version number.
+```bash
+chmod +x Pailstack-linux-x86_64.AppImage
+./Pailstack-linux-x86_64.AppImage
+```
 
-Only the newest 2 releases are kept. Older releases and their tags are deleted automatically.
+**macOS**
 
-## Files
+1. Open the `.dmg` and drag Pailstack to Applications.
+2. The app is not notarized, so the first open is blocked. Go to **System Settings > Privacy & Security** and click **Open Anyway**. Or run this in Terminal:
 
-- `index.md`: home page with download links and first-run notes (Jekyll, served by GitHub Pages).
-- `privacy.md`: privacy policy, linked from the home page.
-- `README.md`: this file.
+   ```bash
+   xattr -cr /Applications/Pailstack.app
+   ```
+
+## Connect
+
+Click **Add connection** (Ctrl+N), then pick one:
+
+- **AWS profile**: uses the profiles in `~/.aws/config` and `~/.aws/credentials`, the same ones the AWS CLI uses. SSO profiles work after `aws sso login`. Pailstack stores only the profile name.
+- **Access key**: enter a key ID and secret. They are stored encrypted on your computer.
+- **LocalStack**: switch on **LocalStack**. The form fills in `http://localhost:4566` and the `test` credentials. Start LocalStack first:
+
+  ```bash
+  docker run --rm -p 4566:4566 localstack/localstack
+  ```
+
+Click **Test** to check the connection, then **Save**.
+
+## What you can do
+
+- **S3**: browse buckets, preview files, upload and download (drag and drop), copy presigned URLs.
+- **SQS and SNS**: peek, send and delete messages, redrive dead-letter queues, publish to topics, subscribe queues.
+- **DynamoDB**: scan and query tables and indexes, edit items as JSON.
+- **CloudWatch**: search and live-tail logs, chart metrics, manage alarms.
+- **And more**: Lambda, EventBridge and Scheduler, Step Functions, Secrets Manager, Parameter Store, CloudFormation, IAM, API Gateway, KMS, Kinesis, Firehose, SES, Route 53, EC2, ACM, and Tag Search.
+
+Press **Ctrl+K** to jump to any connection or service.
+
+On AWS, destructive actions (deleting a bucket, purging a queue) ask you to type the resource name to confirm.
+
+## Your data
+
+Connections and credentials stay on your computer. Pailstack has no account, no telemetry and no server of its own. It talks only to the AWS or LocalStack endpoints you configure. Details: [privacy policy](https://victorbraz.github.io/pailstack-site/privacy.html).
+
+Data folder:
+
+- Linux: `~/.local/share/Pailstack`
+- macOS: `~/Library/Application Support/Pailstack`
+
+## Help
+
+Found a bug or have a request? [Open an issue](https://github.com/VictorBraz/pailstack-site/issues).
