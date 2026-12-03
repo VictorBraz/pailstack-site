@@ -24,9 +24,9 @@
 
 | Platform | File | |
 | --- | --- | --- |
-| 🐧 Linux, x86_64 | AppImage | [**Download**](https://drive.usercontent.google.com/download?id=1f1WiiAAIxVYX-fJvPHMHstIQM2gb_0KE&export=download&confirm=t) |
-| 🍎 macOS, Apple Silicon (M1 and later) | `.dmg`, arm64 | [**Download**](https://drive.usercontent.google.com/download?id=1hbVFCYXLbimoN20C07ELGR_9DgrMF88G&export=download&confirm=t) |
-| 🍎 macOS, Intel | `.dmg`, x64 | [**Download**](https://drive.usercontent.google.com/download?id=1Lqa3Ty1UFkn7yuqglJxx96jmq70DltOA&export=download&confirm=t) |
+| 🐧 Linux, x86_64 | AppImage | [**Download**](https://github.com/VictorBraz/pailstack-site/releases/latest/download/Pailstack-linux-x86_64.AppImage) |
+| 🍎 macOS, Apple Silicon (M1 and later) | `.dmg`, arm64 | [**Download**](https://github.com/VictorBraz/pailstack-site/releases/latest/download/Pailstack-macOS-arm64.dmg) |
+| 🍎 macOS, Intel | `.dmg`, x64 | [**Download**](https://github.com/VictorBraz/pailstack-site/releases/latest/download/Pailstack-macOS-x64.dmg) |
 | 🪟 Windows | Microsoft Store | Coming soon |
 
 Every link always serves the newest build.
