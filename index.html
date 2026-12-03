@@ -10,6 +10,17 @@ permalink: /
 <title>Pailstack: desktop explorer for AWS and LocalStack</title>
 <meta name="description" content="Browse S3, SQS, DynamoDB, Lambda, CloudWatch and 20 more AWS services in one native window. Works with LocalStack. Free for Linux and macOS.">
 <meta name="color-scheme" content="dark">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pailstack">
+<meta property="og:title" content="Pailstack: desktop explorer for AWS and LocalStack">
+<meta property="og:description" content="Browse S3, SQS, DynamoDB, Lambda, CloudWatch and 20 more AWS services in one native window. Works with LocalStack.">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/og.jpg' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1322">
 <link rel="icon" href="{{ '/assets/img/icon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +54,7 @@ permalink: /
   </div>
   <div class="hero-foot">
     <p class="lead">Pailstack is a desktop app for browsing AWS and LocalStack: S3, SQS, DynamoDB, Lambda, CloudWatch and 20 more services, side by side.</p>
-    <div class="actions"><a class="btn" href="#download">Download free</a><span class="note">Linux and macOS. Windows soon.</span></div>
+    <div class="actions"><a class="btn" id="hero-dl" href="#download">Download free</a><span class="note">Linux and macOS. Windows soon.</span></div>
   </div>
 </section>
 
@@ -132,9 +143,9 @@ permalink: /
 <section id="download" class="download wrap" aria-labelledby="download-h">
   <h2 id="download-h">Download Pailstack</h2>
   <div class="dl-grid">
-    <a class="dl" href="https://drive.usercontent.google.com/download?id=1f1WiiAAIxVYX-fJvPHMHstIQM2gb_0KE&amp;export=download&amp;confirm=t"><span class="dl-os">Linux</span><span class="dl-meta">x86_64 · AppImage</span><span class="dl-go">Download</span></a>
-    <a class="dl" href="https://drive.usercontent.google.com/download?id=1hbVFCYXLbimoN20C07ELGR_9DgrMF88G&amp;export=download&amp;confirm=t"><span class="dl-os">macOS, Apple Silicon</span><span class="dl-meta">arm64 · M1 and later · .dmg</span><span class="dl-go">Download</span></a>
-    <a class="dl" href="https://drive.usercontent.google.com/download?id=1Lqa3Ty1UFkn7yuqglJxx96jmq70DltOA&amp;export=download&amp;confirm=t"><span class="dl-os">macOS, Intel</span><span class="dl-meta">x64 · .dmg</span><span class="dl-go">Download</span></a>
+    <a class="dl" href="https://drive.usercontent.google.com/download?id=1f1WiiAAIxVYX-fJvPHMHstIQM2gb_0KE&amp;export=download&amp;confirm=t" data-os="linux"><span class="dl-os">Linux</span><span class="dl-meta">x86_64 · AppImage</span><span class="dl-go">Download</span></a>
+    <a class="dl" href="https://drive.usercontent.google.com/download?id=1hbVFCYXLbimoN20C07ELGR_9DgrMF88G&amp;export=download&amp;confirm=t" data-os="mac"><span class="dl-os">macOS, Apple Silicon</span><span class="dl-meta">arm64 · M1 and later · .dmg</span><span class="dl-go">Download</span></a>
+    <a class="dl" href="https://drive.usercontent.google.com/download?id=1Lqa3Ty1UFkn7yuqglJxx96jmq70DltOA&amp;export=download&amp;confirm=t" data-os="mac"><span class="dl-os">macOS, Intel</span><span class="dl-meta">x64 · .dmg</span><span class="dl-go">Download</span></a>
     <div class="dl dl-soon"><span class="dl-os">Windows</span><span class="dl-meta">Microsoft Store</span><span class="dl-go">Coming soon</span></div>
   </div>
   <p class="dl-note">Each link always serves the newest build. Builds are unsigned, so the first launch needs one extra step: see the questions below.</p>
@@ -158,7 +169,7 @@ permalink: /
 <footer class="board wrap">
   <div class="tile t-statement"><p>A desktop explorer for AWS and LocalStack, made by V.Braz.</p><p class="legal">© 2025–2026 V.Braz. Amazon Web Services, AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates. LocalStack is a trademark of LocalStack GmbH.</p></div>
   <div class="tile t-nav"><h2 class="tile-h">Pages</h2><ul><li><a href="./#screens">Screens</a></li><li><a href="./#services">Services</a></li><li><a href="./#download">Download</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></div>
-  <div class="tile t-support"><h2 class="tile-h">Support</h2><a class="big-link" href="https://github.com/VictorBraz/pailstack-site/issues">Report an issue on GitHub</a></div>
+  <div class="tile t-support"><h2 class="tile-h">Support</h2><p>Found a bug, have an idea or a question? Open an issue and it gets read.</p><a class="big-link" href="https://github.com/VictorBraz/pailstack-site/issues">Report an issue on GitHub</a></div>
   <div class="tile t-mark" aria-hidden="true">Pailstack</div>
   <a class="tile t-cta" href="./#download"><span>Get Pailstack</span><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 40 L40 8 M16 8 H40 V32" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
 </footer>
