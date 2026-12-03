@@ -1,0 +1,167 @@
+---
+layout: null
+permalink: /
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pailstack: desktop explorer for AWS and LocalStack</title>
+<meta name="description" content="Browse S3, SQS, DynamoDB, Lambda, CloudWatch and 20 more AWS services in one native window. Works with LocalStack. Free for Linux and macOS.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="{{ '/assets/img/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body id="top">
+<header class="bar wrap">
+  <a class="wordmark" href="#top"><img src="{{ '/assets/img/icon.svg' | relative_url }}" alt="" width="28" height="28">Pailstack</a>
+  <nav aria-label="Main">
+    <a href="./#screens">Screens</a><a href="./#services">Services</a><a href="./#faq">FAQ</a>
+    <a class="btn btn-small" href="./#download">Download</a>
+  </nav>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="h1">
+  <h1 id="h1"><span class="h-a">Your AWS,</span> <span class="h-b">one window.</span></h1>
+  <div class="reel" aria-label="Pailstack screens">
+    <div class="reel-track" style="--i: 2">
+      <figure class="reel-frame" aria-hidden="true"><img src="{{ '/assets/img/01-s3-details.webp' | relative_url }}" alt="" width="1600" height="900"></figure>
+      <figure class="reel-frame" aria-hidden="true"><img src="{{ '/assets/img/02-sqs-message.webp' | relative_url }}" alt="" width="1600" height="900"></figure>
+      <figure class="reel-frame"><img src="{{ '/assets/img/03-dynamodb.webp' | relative_url }}" alt="A DynamoDB table query with its results" width="1600" height="900"></figure>
+      <figure class="reel-frame"><img src="{{ '/assets/img/04-cloudwatch.webp' | relative_url }}" alt="A CloudWatch metric charted over time" width="1600" height="900"></figure>
+      <figure class="reel-frame"><img src="{{ '/assets/img/05-quick-open.webp' | relative_url }}" alt="The Ctrl+K quick-open searching for orders" width="1600" height="900" loading="lazy"></figure>
+      <figure class="reel-frame" aria-hidden="true"><img src="{{ '/assets/img/01-s3-details.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy"></figure>
+      <figure class="reel-frame" aria-hidden="true"><img src="{{ '/assets/img/02-sqs-message.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy"></figure>
+      <figure class="reel-frame" aria-hidden="true"><img src="{{ '/assets/img/03-dynamodb.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy"></figure>
+      <figure class="reel-frame" aria-hidden="true"><img src="{{ '/assets/img/04-cloudwatch.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy"></figure>
+      <figure class="reel-frame" aria-hidden="true"><img src="{{ '/assets/img/05-quick-open.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy"></figure>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <p class="lead">Pailstack is a desktop app for browsing AWS and LocalStack: S3, SQS, DynamoDB, Lambda, CloudWatch and 20 more services, side by side.</p>
+    <div class="actions"><a class="btn" href="#download">Download free</a><span class="note">Linux and macOS. Windows soon.</span></div>
+  </div>
+</section>
+
+<section id="screens" class="showcase wrap" aria-labelledby="screens-h">
+  <h2 id="screens-h" class="vh">Screens</h2>
+  <div class="show-names" role="tablist" aria-label="Screens">
+    <button role="tab" class="show-name" aria-selected="true" aria-controls="stage" data-shot="01-s3-details" data-alt="An S3 bucket with an object open in the details pane">S3 objects</button>
+    <button role="tab" class="show-name" aria-selected="false" aria-controls="stage" data-shot="02-sqs-message" data-alt="An SQS queue with a message open, body pretty-printed">SQS messages</button>
+    <button role="tab" class="show-name" aria-selected="false" aria-controls="stage" data-shot="03-dynamodb" data-alt="A DynamoDB table query with its results">DynamoDB items</button>
+    <button role="tab" class="show-name" aria-selected="false" aria-controls="stage" data-shot="04-cloudwatch" data-alt="A CloudWatch metric charted over time">Metrics</button>
+    <button role="tab" class="show-name" aria-selected="false" aria-controls="stage" data-shot="06-s3-light" data-alt="The S3 view in the light theme">Light theme</button>
+  </div>
+  <div class="stage" id="stage" role="tabpanel">
+    <img class="stage-img" src="{{ '/assets/img/01-s3-details.webp' | relative_url }}" data-base="{{ '/assets/img/' | relative_url }}" alt="An S3 bucket with an object open in the details pane" width="1600" height="900" loading="lazy">
+  </div>
+</section>
+
+<section class="jump wrap" aria-labelledby="jump-h">
+  <div class="jump-text">
+    <h2 id="jump-h">Press Ctrl+K, type, go.</h2>
+    <p>Every bucket, queue, table, function, log group and secret on the connection is one search away. Try it here: type <em>orders</em>.</p>
+  </div>
+  <div class="qo" data-ui>
+    <label class="qo-field"><span class="vh">Search resources</span><span class="qo-key">Ctrl K</span><input id="qo-input" type="search" placeholder="Go to resource…" autocomplete="off" spellcheck="false"></label>
+    <ul class="qo-list" id="qo-list" role="listbox" aria-label="Resources">
+      <li role="option" class="qo-item" aria-selected="true" data-shot="01-s3-details"><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> acme-web-assets</span><span class="qo-kind">Bucket</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot="01-s3-details"><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> orders-archive</span><span class="qo-kind">Bucket</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot="01-s3-details"><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> orders-exports</span><span class="qo-kind">Bucket</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot="02-sqs-message"><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> orders-dlq</span><span class="qo-kind">Queue</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot="02-sqs-message"><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> orders-queue</span><span class="qo-kind">Queue</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot="03-dynamodb"><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> Orders</span><span class="qo-kind">Table</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot=""><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> process-order</span><span class="qo-kind">Function</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot="04-cloudwatch"><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> /aws/lambda/process-order</span><span class="qo-kind">Log group</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot=""><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> prod/db-password</span><span class="qo-kind">Secret</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot=""><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> /orders/batch-size</span><span class="qo-kind">Parameter</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot=""><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> order-events</span><span class="qo-kind">Topic</span></li>
+      <li role="option" class="qo-item" aria-selected="false" data-shot=""><span class="qo-name"><span class="qo-conn">LocalStack &gt;</span> fulfil-order</span><span class="qo-kind">State machine</span></li>
+    </ul>
+    <p class="qo-status" id="qo-status" aria-live="polite">12 resources on LocalStack, us-east-1</p>
+  </div>
+</section>
+
+<section id="services" class="services wrap" aria-labelledby="services-h">
+  <div class="svc-intro">
+    <h2 id="services-h">25 services, one tree</h2>
+    <p>Each connection lists its services in one collapsible group. Open one and it loads next to the others, with the same filter, keys and details pane.</p>
+  </div>
+  <div class="svc-list">
+    <div class="svc-group"><h3>Storage and data</h3><ul>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">S3</span><span class="svc-val">preview, upload, presigned URLs</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">DynamoDB</span><span class="svc-val">scan and query</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">Kinesis</span><span class="svc-val">streams and shards</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">Firehose</span><span class="svc-val">delivery streams</span></li>
+    </ul></div>
+    <div class="svc-group"><h3>Messaging and events</h3><ul>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">SQS</span><span class="svc-val">peek, send, redrive</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">SNS</span><span class="svc-val">publish, subscribe</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">EventBridge</span><span class="svc-val">buses and rules</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">EventBridge Scheduler</span><span class="svc-val">schedules</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">SES</span><span class="svc-val">identities</span></li>
+    </ul></div>
+    <div class="svc-group"><h3>Compute and workflows</h3><ul>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">Lambda</span><span class="svc-val">invoke, tail logs</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">Step Functions</span><span class="svc-val">state machines</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">API Gateway</span><span class="svc-val">APIs</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">EC2</span><span class="svc-val">instances, networks, key pairs</span></li>
+    </ul></div>
+    <div class="svc-group"><h3>Observability</h3><ul>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">CloudWatch Logs</span><span class="svc-val">filter and tail live</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">CloudWatch Metrics</span><span class="svc-val">charts from 1h to 7d</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">CloudWatch Alarms</span><span class="svc-val">state, history</span></li>
+    </ul></div>
+    <div class="svc-group"><h3>Security and config</h3><ul>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">IAM</span><span class="svc-val">identities and policies</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">KMS</span><span class="svc-val">keys</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">Secrets Manager</span><span class="svc-val">reveal, edit</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">Parameter Store</span><span class="svc-val">SecureString aware</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">ACM</span><span class="svc-val">certificates</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">CloudFormation</span><span class="svc-val">stacks</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">Route 53</span><span class="svc-val">records</span></li>
+      <li><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">Tag Search</span><span class="svc-val">every tagged resource</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="download" class="download wrap" aria-labelledby="download-h">
+  <h2 id="download-h">Download Pailstack</h2>
+  <div class="dl-grid">
+    <a class="dl" href="https://drive.usercontent.google.com/download?id=1f1WiiAAIxVYX-fJvPHMHstIQM2gb_0KE&amp;export=download&amp;confirm=t"><span class="dl-os">Linux</span><span class="dl-meta">x86_64 · AppImage</span><span class="dl-go">Download</span></a>
+    <a class="dl" href="https://drive.usercontent.google.com/download?id=1hbVFCYXLbimoN20C07ELGR_9DgrMF88G&amp;export=download&amp;confirm=t"><span class="dl-os">macOS, Apple Silicon</span><span class="dl-meta">arm64 · M1 and later · .dmg</span><span class="dl-go">Download</span></a>
+    <a class="dl" href="https://drive.usercontent.google.com/download?id=1Lqa3Ty1UFkn7yuqglJxx96jmq70DltOA&amp;export=download&amp;confirm=t"><span class="dl-os">macOS, Intel</span><span class="dl-meta">x64 · .dmg</span><span class="dl-go">Download</span></a>
+    <div class="dl dl-soon"><span class="dl-os">Windows</span><span class="dl-meta">Microsoft Store</span><span class="dl-go">Coming soon</span></div>
+  </div>
+  <p class="dl-note">Each link always serves the newest build. Builds are unsigned, so the first launch needs one extra step: see the questions below.</p>
+</section>
+
+<section id="faq" class="faq wrap" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions</h2>
+  <div class="faq-list">
+    <details name="faq" open><summary>Is Pailstack free?<span class="pm" aria-hidden="true"></span></summary><p>Yes. Download it and use it; there is no account and no sign-up.</p></details>
+    <details name="faq"><summary>Does it send my data anywhere?<span class="pm" aria-hidden="true"></span></summary><p>No. There is no telemetry, analytics or ads. Pailstack connects only to the endpoints you configure, and your credentials leave your computer only to sign requests to them. <a href="privacy.html">Read the privacy policy</a>.</p></details>
+    <details name="faq"><summary>How do I connect?<span class="pm" aria-hidden="true"></span></summary><p>Use AWS access keys (stored encrypted on your computer), a named profile from your AWS CLI configuration including IAM Identity Center (SSO), or a custom endpoint such as LocalStack on localhost:4566.</p></details>
+    <details name="faq"><summary>Can I break production by accident?<span class="pm" aria-hidden="true"></span></summary><p>Destructive actions on real AWS accounts ask you to type the resource name before they run: deleting a bucket, purging a queue, deleting a secret.</p></details>
+    <details name="faq"><summary>The Linux AppImage will not start.<span class="pm" aria-hidden="true"></span></summary><p>Make it executable first: <code>chmod +x Pailstack-linux-x86_64.AppImage</code>, then run <code>./Pailstack-linux-x86_64.AppImage</code>.</p></details>
+    <details name="faq"><summary>macOS says the app cannot be opened.<span class="pm" aria-hidden="true"></span></summary><p>The builds are unsigned. Open System Settings, Privacy &amp; Security, and click Open Anyway. Or run <code>xattr -cr /Applications/Pailstack.app</code> in Terminal.</p></details>
+    <details name="faq"><summary>Which Mac download do I need?<span class="pm" aria-hidden="true"></span></summary><p>arm64 for Apple Silicon (M1 and later), x64 for Intel Macs.</p></details>
+    <details name="faq"><summary>When is Windows coming?<span class="pm" aria-hidden="true"></span></summary><p>Pailstack is on its way to the Microsoft Store.</p></details>
+    <details name="faq"><summary>Is it made by Amazon?<span class="pm" aria-hidden="true"></span></summary><p>No. Pailstack is an independent app, not affiliated with or endorsed by Amazon Web Services.</p></details>
+  </div>
+</section>
+</main>
+<footer class="board wrap">
+  <div class="tile t-statement"><p>A desktop explorer for AWS and LocalStack, made by V.Braz.</p><p class="legal">© 2025–2026 V.Braz. Amazon Web Services, AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates. LocalStack is a trademark of LocalStack GmbH.</p></div>
+  <div class="tile t-nav"><h2 class="tile-h">Pages</h2><ul><li><a href="./#screens">Screens</a></li><li><a href="./#services">Services</a></li><li><a href="./#download">Download</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></div>
+  <div class="tile t-support"><h2 class="tile-h">Support</h2><a class="big-link" href="https://github.com/VictorBraz/pailstack-site/issues">Report an issue on GitHub</a></div>
+  <div class="tile t-mark" aria-hidden="true">Pailstack</div>
+  <a class="tile t-cta" href="./#download"><span>Get Pailstack</span><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 40 L40 8 M16 8 H40 V32" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+</footer>
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
+</html>

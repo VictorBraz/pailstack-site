@@ -1,21 +1,71 @@
-# Pailstack
+<p align="center">
+  <img src="assets/img/icon.svg" alt="Pailstack icon" width="112" height="112">
+</p>
 
-A desktop app for browsing and managing AWS services, on AWS or on a local emulator such as [LocalStack](https://www.localstack.cloud/). Runs on Linux and macOS. Windows is coming via the Microsoft Store.
+<h1 align="center">Pailstack</h1>
 
-Website: https://victorbraz.github.io/pailstack-site/
+<p align="center">
+  <b>Your AWS, in one window.</b><br>
+  A fast desktop explorer for Amazon Web Services and LocalStack.
+</p>
+
+<p align="center">
+  <a href="https://victorbraz.github.io/pailstack-site/#download"><b>Download</b></a> ·
+  <a href="https://victorbraz.github.io/pailstack-site/">Website</a> ·
+  <a href="https://victorbraz.github.io/pailstack-site/privacy.html">Privacy</a> ·
+  <a href="https://github.com/VictorBraz/pailstack-site/issues">Report an issue</a>
+</p>
+
+<p align="center">
+  <img src="assets/img/01-s3-details.webp" alt="Pailstack showing an S3 bucket with an object open in the details pane" width="880">
+</p>
 
 ## Download
 
-| Platform | File |
-|---|---|
-| Linux (x86_64) | [Pailstack-linux-x86_64.AppImage](https://drive.usercontent.google.com/download?id=1f1WiiAAIxVYX-fJvPHMHstIQM2gb_0KE&export=download&confirm=t) |
-| macOS, Apple Silicon (M1 and later) | [Pailstack-macOS-arm64.dmg](https://drive.usercontent.google.com/download?id=1hbVFCYXLbimoN20C07ELGR_9DgrMF88G&export=download&confirm=t) |
-| macOS, Intel | [Pailstack-macOS-x64.dmg](https://drive.usercontent.google.com/download?id=1Lqa3Ty1UFkn7yuqglJxx96jmq70DltOA&export=download&confirm=t) |
-| Windows | Coming soon via the Microsoft Store |
+| Platform | File | |
+| --- | --- | --- |
+| 🐧 Linux, x86_64 | AppImage | [**Download**](https://drive.usercontent.google.com/download?id=1f1WiiAAIxVYX-fJvPHMHstIQM2gb_0KE&export=download&confirm=t) |
+| 🍎 macOS, Apple Silicon (M1 and later) | `.dmg`, arm64 | [**Download**](https://drive.usercontent.google.com/download?id=1hbVFCYXLbimoN20C07ELGR_9DgrMF88G&export=download&confirm=t) |
+| 🍎 macOS, Intel | `.dmg`, x64 | [**Download**](https://drive.usercontent.google.com/download?id=1Lqa3Ty1UFkn7yuqglJxx96jmq70DltOA&export=download&confirm=t) |
+| 🪟 Windows | Microsoft Store | Coming soon |
 
-These links always point to the newest build.
+Every link always serves the newest build.
 
-## Install
+## What you can do
+
+- **S3:** browse buckets, preview text, JSON and images, upload and download with a transfer queue, copy presigned URLs.
+- **SQS:** peek messages without hiding them, send, delete, purge and redrive dead-letter queues.
+- **DynamoDB:** scan and query tables.
+- **Lambda and CloudWatch:** invoke functions, tail logs live, chart metrics, check alarms.
+- **Secrets Manager and Parameter Store:** browse, reveal, edit.
+- **And more:** SNS, EventBridge, Scheduler, SES, Kinesis, Firehose, Step Functions, CloudFormation, IAM, KMS, ACM, API Gateway, Route 53, EC2 and Tag Search.
+- **Ctrl+K** jumps to any resource on the connection.
+
+<table>
+  <tr>
+    <td><img src="assets/img/02-sqs-message.webp" alt="An SQS message open in Pailstack"></td>
+    <td><img src="assets/img/04-cloudwatch.webp" alt="A CloudWatch metric chart in Pailstack"></td>
+  </tr>
+  <tr>
+    <td align="center">Peek and inspect SQS messages</td>
+    <td align="center">Chart CloudWatch metrics</td>
+  </tr>
+</table>
+
+## Connect your way
+
+- AWS access keys, stored encrypted on your computer.
+- Named profiles from your AWS CLI configuration, including IAM Identity Center (SSO).
+- LocalStack or any local emulator through a custom endpoint.
+
+## Safe by design
+
+- Destructive actions on real AWS accounts ask you to type the resource name first.
+- No telemetry, analytics or ads. Pailstack talks only to the endpoints you configure. See the [privacy policy](https://victorbraz.github.io/pailstack-site/privacy.html).
+
+## First run
+
+Builds are unsigned, so the first launch needs one extra step.
 
 **Linux**
 
@@ -24,50 +74,12 @@ chmod +x Pailstack-linux-x86_64.AppImage
 ./Pailstack-linux-x86_64.AppImage
 ```
 
-**macOS**
+**macOS:** open the `.dmg` and drag Pailstack to Applications. If the first open is blocked, go to System Settings > Privacy & Security and click **Open Anyway**, or run:
 
-1. Open the `.dmg` and drag Pailstack to Applications.
-2. The app is not notarized, so the first open is blocked. Go to **System Settings > Privacy & Security** and click **Open Anyway**. Or run this in Terminal:
+```bash
+xattr -cr /Applications/Pailstack.app
+```
 
-   ```bash
-   xattr -cr /Applications/Pailstack.app
-   ```
+---
 
-## Connect
-
-Click **Add connection** (Ctrl+N), then pick one:
-
-- **AWS profile**: uses the profiles in `~/.aws/config` and `~/.aws/credentials`, the same ones the AWS CLI uses. SSO profiles work after `aws sso login`. Pailstack stores only the profile name.
-- **Access key**: enter a key ID and secret. They are stored encrypted on your computer.
-- **LocalStack**: switch on **LocalStack**. The form fills in `http://localhost:4566` and the `test` credentials. Start LocalStack first:
-
-  ```bash
-  docker run --rm -p 4566:4566 localstack/localstack
-  ```
-
-Click **Test** to check the connection, then **Save**.
-
-## What you can do
-
-- **S3**: browse buckets, preview files, upload and download (drag and drop), copy presigned URLs.
-- **SQS and SNS**: peek, send and delete messages, redrive dead-letter queues, publish to topics, subscribe queues.
-- **DynamoDB**: scan and query tables and indexes, edit items as JSON.
-- **CloudWatch**: search and live-tail logs, chart metrics, manage alarms.
-- **And more**: Lambda, EventBridge and Scheduler, Step Functions, Secrets Manager, Parameter Store, CloudFormation, IAM, API Gateway, KMS, Kinesis, Firehose, SES, Route 53, EC2, ACM, and Tag Search.
-
-Press **Ctrl+K** to jump to any connection or service.
-
-On AWS, destructive actions (deleting a bucket, purging a queue) ask you to type the resource name to confirm.
-
-## Your data
-
-Connections and credentials stay on your computer. Pailstack has no account, no telemetry and no server of its own. It talks only to the AWS or LocalStack endpoints you configure. Details: [privacy policy](https://victorbraz.github.io/pailstack-site/privacy.html).
-
-Data folder:
-
-- Linux: `~/.local/share/Pailstack`
-- macOS: `~/Library/Application Support/Pailstack`
-
-## Help
-
-Found a bug or have a request? [Open an issue](https://github.com/VictorBraz/pailstack-site/issues).
+<sub>Pailstack is an independent app, not affiliated with or endorsed by Amazon Web Services. AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates. LocalStack is a trademark of LocalStack GmbH.</sub>
