@@ -15,11 +15,11 @@
   }
 
   // Point the hero button at this visitor's platform
-  const ua = navigator.userAgent, os = /Mac/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : /Linux/.test(ua) && !/Android/.test(ua) ? 'linux' : '';
+  const ua = navigator.userAgent, os = /Windows/.test(ua) ? 'windows' : /Mac/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : /Linux/.test(ua) && !/Android/.test(ua) ? 'linux' : '';
   const heroDl = document.getElementById('hero-dl');
   if (os && heroDl) {
-    heroDl.textContent = os === 'mac' ? 'Download for macOS' : 'Download for Linux';
-    if (os === 'linux') { const a = document.querySelector('.dl[data-os="linux"]'); a.classList.add('mine'); heroDl.href = a.href; }
+    heroDl.textContent = os === 'mac' ? 'Download for macOS' : os === 'windows' ? 'Get it from the Microsoft Store' : 'Download for Linux';
+    if (os !== 'mac') { const a = document.querySelector(`.dl[data-os="${os}"]`); a.classList.add('mine'); heroDl.href = a.href; }
     else document.querySelectorAll('.dl[data-os="mac"]').forEach(a => a.classList.add('mine'));
   }
 
