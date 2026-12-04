@@ -107,11 +107,11 @@ code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: v
 /* Download */
 .download { margin-top: var(--gap); display: grid; gap: 40px; }
 .dl-grid { display: grid; gap: 8px; }
-.dl { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto; align-items: center; gap: 24px; min-height: 96px; padding: 0 32px; background: var(--surface); border-radius: var(--r);
+.dl { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 6.5em; align-items: center; gap: 24px; min-height: 96px; padding: 0 32px; background: var(--surface); border-radius: var(--r);
   text-decoration: none; transition: background-color .2s, color .2s, transform .2s var(--ease); }
 .dl-os { font: 700 var(--step-lead)/1.1 var(--display); letter-spacing: -0.02em; }
 .dl-meta { color: var(--muted); font-size: var(--step-small); }
-.dl-go { font: 700 var(--step-body)/1 var(--display); color: var(--accent-text); }
+.dl-go { font: 700 var(--step-body)/1 var(--display); color: var(--accent-text); text-align: right; }
 a.dl:hover, a.dl.mine { background: var(--accent); color: var(--accent-ink); transform: translateX(4px); }
 a.dl:hover .dl-meta, a.dl:hover .dl-go, a.dl.mine .dl-meta, a.dl.mine .dl-go { color: var(--accent-ink); }
 .dl-soon { background: transparent; outline: 2px dashed #2a3756; outline-offset: -2px; }
